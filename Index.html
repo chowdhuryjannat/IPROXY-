@@ -1,0 +1,498 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bangladesh Proxy Packages</title>
+  <!-- Premium Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables & Reset */
+    :root {
+      --primary: #064e3b;
+      --secondary: #065f46;
+      --orange: #f59e0b;
+      --light-bg: #eef2ff;
+      --card-bg: #ffffff;
+      --text: #374151;
+      --footer-bg: #0d9488;
+      --footer-header: #a5f3fc;
+      --footer-text: #ffffff;
+      --popular-bg: #bbf7d0;
+      --popular-text: #065f46;
+      --radius: 12px;
+      --shadow: rgba(0, 0, 0, 0.05);
+    }
+    *, ::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9fafb;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+    }
+    a, button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Hero banner */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .ratings {
+      display: inline-flex;
+      gap: 3rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      animation: fadeInUp 0.8s ease-out both;
+    }
+    .hero .ratings div {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero .ratings .trustpilot { color: #22c55e; }
+    .hero .ratings .g2        { color: #ef4444; }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+      animation: fadeInUp 0.9s ease-out both;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1rem;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out both;
+    }
+    .hero .hero-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: opacity 0.2s;
+      animation: fadeInUp 1.1s ease-out both;
+    }
+    .hero .hero-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Fade In Up Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pricing grid */
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 2rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .plan-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    /* Plan header */
+    .plan-header {
+      background: var(--light-bg);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .plan-header h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .plan-header p {
+      font-size: 0.95rem;
+      opacity: 0.75;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Features */
+    .plan-features {
+      flex-grow: 1;
+      padding: 1.5rem 1rem;
+      list-style: none;
+    }
+    .plan-features li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .plan-features li::before {
+      content: '✔';
+      position: absolute;
+      left: 0; top: 0;
+      color: #22c55e;
+      font-weight: 600;
+    }
+
+    /* Action button */
+    .plan-action {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-top: 1px solid #eceff4;
+    }
+    .plan-action button {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: opacity 0.2s;
+    }
+    .plan-action button:hover {
+      opacity: 0.9;
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal {
+      background: #ffffffcc;
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 20px var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .modal h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .modal p {
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+    .modal input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    .modal button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+    .modal button:hover {
+      background: var(--secondary);
+    }
+    .modal .close-btn {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--text);
+      opacity: 0.6;
+    }
+    .modal .close-btn:hover {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2rem 4rem;
+      font-family: 'Poppins', sans-serif;
+      width: 100%;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-start;
+      gap: 10rem;
+    }
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+    }
+    .footer-header {
+      font-size: 1.2rem;
+      color: var(--footer-header);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    .footer-item {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      transition: opacity 0.2s;
+    }
+    .footer-item:hover {
+      opacity: 0.8;
+    }
+    .popular-tag {
+      background-color: var(--popular-bg);
+      color: var(--popular-text);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-left: 0.5rem;
+    }
+
+    /* Media Queries for Responsiveness */
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .pricing-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Hero banner -->
+    <section class="hero">
+      <div class="ratings">
+        <div class="trustpilot">★★★★★ <span>Excellent</span></div>
+        <div class="g2">★★★★☆ <span>G2 Rating</span></div>
+      </div>
+      <h1>Premium Quality Proxies, Unbeatable Prices</h1>
+      <p>Unlock Lightning Speeds with Our 34M+ Ethical Proxy Network: Ensuring 99.9% Uptime for All Your Projects!</p>
+      <button class="hero-btn" onclick="openModal('Premium Proxy Purchase')">Buy Now</button>
+    </section>
+
+    <!-- Pricing grid -->
+    <div class="pricing-container">
+      <!-- Package 1: 4 Months -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>100 BDT</h2>
+          <p>200 MB Bandwidth</p>
+          <p>Valid for 4 months</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('200 MB / 100 BDT (4 months)')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Package 2: 6 Months -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>150 BDT</h2>
+          <p>500 MB Bandwidth</p>
+          <p>Valid for 6 months</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('500 MB / 150 BDT (6 months)')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Package 3: 9 Months -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>200 BDT</h2>
+          <p>1 GB Bandwidth</p>
+          <p>Valid for 9 months</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('1 GB / 200 BDT (9 months)')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Package 4: 1 Year -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>280 BDT</h2>
+          <p>2 GB Bandwidth</p>
+          <p>Valid for 1 year</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('2 GB / 280 BDT (1 year)')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Package 5: 1 Year 5 Months -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>340 BDT</h2>
+          <p>5 GB Bandwidth</p>
+          <p>Valid for 1 year 5 months</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('5 GB / 340 BDT (1y 5m)')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Package 6: 2 Years -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <h2>500 BDT</h2>
+          <p>10 GB Bandwidth</p>
+          <p>Valid for 2 years</p>
+        </div>
+        <ul class="plan-features">
+          <li>High-speed Bangladesh IP</li>
+          <li>SOCKS5 & HTTP(S) support</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Dedicated session</li>
+        </ul>
+        <div class="plan-action">
+          <button onclick="openModal('10 GB / 500 BDT (2 years)')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay">
+      <div class="modal">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <h3>Confirm Your Purchase</h3>
+        <p id="selectedPlan">Selected plan: —</p>
+        <p><strong>Bkash Number:</strong> 01998583309</p>
+        <form onsubmit="submitTransaction(event)">
+          <input id="trxId" type="text" placeholder="Enter your Bkash trxID" required />
+          <button type="submit">Submit Transaction ID</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <div class="footer-header">Products</div>
+        <div class="footer-item">Residential Proxies<span class="popular-tag">Popular</span></div>
+        <div class="footer-item">ISP Proxies</div>
+        <div class="footer-item">Datacenter Proxies</div>
+        <div class="footer-item">Mobile Proxies</div>
+        <div class="footer-item">Enterprise Proxies</div>
+        <div class="footer-item">Subnets</div>
+      </div>
+      <div class="footer-section">
+        <div class="footer-header">Tools</div>
+        <div class="footer-item">Google Chrome Extension</div>
+        <div class="footer-item">Firefox Proxy Add-on</div>
+        <div class="footer-item">Proxy Tester</div>
+        <div class="footer-item">Proxy Checker</div>
+        <div class="footer-item">IP Lookup</div>
+        <div class="footer-item">TCP/IP Fingerprint Test</div>
+        <div class="footer-item">WebRTC Leak Test</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openModal(plan) {
+      document.getElementById('selectedPlan').textContent = 'Selected plan: ' + plan;
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+      document.getElementById('trxId').value = '';
+    }
+    function submitTransaction(e) {
+      e.preventDefault();
+      const trx = document.getElementById('trxId').value.trim();
+      if (!trx) return;
+      alert('Thank you! Your trxID ' + trx + ' has been received. We will activate your plan shortly.');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
+```
